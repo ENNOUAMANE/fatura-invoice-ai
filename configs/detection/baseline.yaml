@@ -1,0 +1,31 @@
+# FATURA - Object Detection Baseline Configuration
+
+project:
+  name: FATURA
+  task: invoice_object_detection
+  experiment: baseline
+
+model:
+  architecture: YOLO26n
+  weights: yolo26n.pt
+
+dataset:
+  name: fatura_yolo
+  config: /content/drive/MyDrive/FATURA/fatura_yolo/data.yaml
+  train_split: train
+  validation_split: val
+  test_split: test
+
+reproducibility:
+  seed: 42
+  deterministic: true
+
+training:
+  epochs: 100
+  patience: 20
+  batch: 16
+  imgsz: 640
+  optimizer: auto
+
+  fliplr: 0.0
+  flipud: 0.0
