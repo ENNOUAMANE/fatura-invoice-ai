@@ -1,0 +1,44 @@
+
+# FATURA - Shared Evaluation Configuration
+
+evaluation:
+  task: object_detection
+
+  # Overall evaluation metrics
+  metrics:
+    primary: mAP50-95
+    secondary:
+      - mAP50
+      - precision
+      - recall
+
+  # IoU thresholds used for evaluation
+  iou:
+    map50_threshold: 0.50
+
+    map50_95:
+      start: 0.50
+      end: 0.95
+      step: 0.05
+
+  # Dataset splits used for evaluation
+  splits:
+    development: val
+    final: test
+
+  # Per-class evaluation
+  per_class:
+    enabled: true
+    metrics:
+      - AP50
+      - AP50-95
+      - precision
+      - recall
+      - ground_truth_count
+      - prediction_count
+
+  # Evaluation outputs
+  reporting:
+    confusion_matrix: true
+    plots: true
+    save_predictions: true

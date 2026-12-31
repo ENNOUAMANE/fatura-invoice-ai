@@ -1,0 +1,20 @@
+
+# FATURA - Shared Runtime Configuration
+
+runtime:
+  # Reproducibility
+  seed: 42
+  deterministic: true
+
+  # Hardware
+  device: auto
+  workers: 2
+
+  # Output directories
+  output:
+    experiments: /content/drive/MyDrive/FATURA/experiments
+    predictions: /content/drive/MyDrive/FATURA/predictions
+
+  # Execution behavior
+  save_outputs: true
+  generate_plots: true

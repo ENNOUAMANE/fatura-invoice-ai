@@ -1,0 +1,37 @@
+
+# FATURA - Shared Experiment Tracking Configuration
+
+tracking:
+  backend: mlflow
+
+  # MLflow tracking database
+  tracking_uri: sqlite:////content/drive/MyDrive/FATURA/mlflow/mlflow.db
+
+  # Artifact storage
+  artifact_location: /content/drive/MyDrive/FATURA/mlflow/artifacts
+
+  experiment:
+    name: FATURA_Object_Detection
+    description: Invoice layout object detection experiments
+
+  # What to log for each run
+  logging:
+    parameters: true
+    metrics: true
+    per_class_metrics: true
+
+    artifacts:
+      training_curves: true
+      confusion_matrix: true
+      evaluation_plots: true
+      validation_predictions: true
+      training_results_csv: true
+
+    model:
+      log_best_checkpoint: true
+
+  # Additional experiment metadata
+  metadata:
+    git_commit: true
+    dataset_configuration: true
+    environment: true

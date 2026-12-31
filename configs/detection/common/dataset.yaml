@@ -1,0 +1,50 @@
+
+# FATURA - Shared Dataset Configuration
+
+# YOLO dataset configuration
+path: /content/drive/MyDrive/FATURA/fatura_yolo
+
+train: images/train
+val: images/val
+test: images/test
+
+nc: 24
+
+names:
+  0: AMOUNT_DUE
+  1: BILL_TO
+  2: BUYER
+  3: CONDITIONS
+  4: DATE
+  5: DISCOUNT
+  6: DUE_DATE
+  7: GST
+  8: LOGO
+  9: NOTE
+  10: NUMBER
+  11: PAYMENT_DETAILS
+  12: PO_NUMBER
+  13: SELLER_ADDRESS
+  14: SELLER_EMAIL
+  15: SELLER_NAME
+  16: SELLER_SITE
+  17: SEND_TO
+  18: SUB_TOTAL
+  19: TABLE
+  20: TAX
+  21: TITLE
+  22: TOTAL
+  23: TOTAL_WORDS
+
+# Dataset metadata
+metadata:
+  name: fatura_yolo
+  format: yolo
+  total_images: 10000
+  number_of_classes: 24
+  split_strategy: template_based
+
+  splits:
+    train: 8000
+    val: 1000
+    test: 1000
